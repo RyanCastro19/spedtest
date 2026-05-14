@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Speed Quiz Gamer</title>
+
+<style>
+    /* =========================================
+RESET
+========================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+BODY
+========================================= */
+
+body{
+
+  width:100%;
+  min-height:100vh;
+
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #1e293b,
+      #020617
+    );
+
+  color:white;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+}
+
+/* =========================================
+CONTAINER PRINCIPAL
+========================================= */
+
+.game-container{
+
+  width:100%;
+  max-width:1200px;
+
+  background:
+    rgba(15,23,42,.85);
+
+  border:
+    2px solid rgba(255,255,255,.08);
+
+  border-radius:28px;
+
+  padding:30px;
+
+  box-shadow:
+    0 0 50px rgba(0,0,0,.45);
+
+  backdrop-filter:blur(12px);
+
+  overflow:hidden;
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.header{
+
+  width:100%;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:25px;
+}
+
+/* =========================================
+LOGO
+========================================= */
+
+.logo{
+
+  font-size:
+    clamp(
+      1.5rem,
+      3vw,
+      2.5rem
+    );
+
+  font-weight:bold;
+
+  color:#38bdf8;
+
+  text-shadow:
+    0 0 20px rgba(56,189,248,.5);
+}
+
+/* =========================================
+INFO CARDS
+========================================= */
+
+.info{
+
+  display:flex;
+  gap:15px;
+
+  flex-wrap:wrap;
+}
+
+.info-card{
+
+  min-width:130px;
+
+  background:
+    rgba(255,255,255,.05);
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  border-radius:18px;
+
+  padding:14px 18px;
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+    0 5px 15px rgba(0,0,0,.2);
+}
+
+.info-card span{
+
+  display:block;
+
+  opacity:.7;
+
+  font-size:.8rem;
+
+  margin-bottom:6px;
+}
+
+.info-card strong{
+
+  font-size:1.3rem;
+
+  color:#facc15;
+}
+
+/* =========================================
+TIMER
+========================================= */
+
+.timer-container{
+
+  width:100%;
+  height:20px;
+
+  background:
+    rgba(255,255,255,.08);
+
+  border-radius:999px;
+
+  overflow:hidden;
+
+  margin-bottom:30px;
+}
+
+.timer-bar{
+
+  width:100%;
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #22c55e,
+      #facc15,
+      #ef4444
+    );
+
+  transition:width 1s linear;
+}
+
+/* =========================================
+TELA INICIAL
+========================================= */
+
+.start-screen{
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+
+  gap:25px;
+}
+
+.start-screen h1{
+
+  font-size:
+    clamp(
+      2rem,
+      5vw,
+      4rem
+    );
+
+  text-align:center;
+
+  line-height:1.2;
+}
+
+/* =========================================
+BOTÕES DE CARGO
+========================================= */
+
+.role-buttons{
+
+  width:100%;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+  gap:18px;
+}
+
+.role-btn{
+
+  border:none;
+
+  border-radius:22px;
+
+  padding:24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0ea5e9,
+      #2563eb
+    );
+
+  color:white;
+
+  font-size:1.1rem;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+  min-height:120px;
+
+  box-shadow:
+    0 10px 25px rgba(37,99,235,.35);
+}
+
+.role-btn:hover{
+
+  transform:
+    translateY(-6px)
+    scale(1.02);
+
+  box-shadow:
+    0 18px 35px rgba(37,99,235,.45);
+}
+
+.role-btn:active{
+
+  transform:scale(.98);
+}
+
+/* =========================================
+QUIZ
+========================================= */
+
+.quiz-screen{
+  display:none;
+}
+
+/* =========================================
+PERGUNTA
+========================================= */
+
+.question{
+
+  width:100%;
+
+  background:
+    rgba(255,255,255,.05);
+
+  border:
+    2px solid rgba(255,255,255,.08);
+
+  border-radius:24px;
+
+  padding:35px;
+
+  text-align:center;
+
+  font-size:
+    clamp(
+      1.3rem,
+      2vw,
+      2.3rem
+    );
+
+  line-height:1.5;
+
+  margin-bottom:25px;
+
+  box-shadow:
+    0 8px 25px rgba(0,0,0,.3);
+}
+
+/* =========================================
+ÁREA DAS RESPOSTAS
+========================================= */
+
+.answers{
+
+  width:100%;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:18px;
+
+  margin-top:25px;
+}
+
+/* =========================================
+BOTÕES RESPOSTAS
+========================================= */
+
+.answer-btn{
+
+  position:relative;
+
+  min-height:180px;
+
+  border:none;
+
+  border-radius:24px;
+
+  color:white;
+
+  font-size:1.25rem;
+
+  font-weight:bold;
+
+  padding:25px;
+
+  cursor:pointer;
+
+  overflow:hidden;
+
+  transition:.25s;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  line-height:1.5;
+
+  border:
+    2px solid rgba(255,255,255,.08);
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.35);
+}
+
+/* =========================================
+CORES KAHOOT STYLE
+========================================= */
+
+.answer-btn:nth-child(1){
+
+  background:
+    linear-gradient(
+      135deg,
+      #ef4444,
+      #b91c1c
+    );
+}
+
+.answer-btn:nth-child(2){
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1d4ed8
+    );
+}
+
+/* =========================================
+EFEITOS
+========================================= */
+
+.answer-btn:hover{
+
+  transform:
+    translateY(-6px)
+    scale(1.02);
+
+  filter:brightness(1.08);
+
+  box-shadow:
+    0 18px 30px rgba(0,0,0,.45);
+}
+
+.answer-btn:active{
+
+  transform:scale(.98);
+}
+
+/* =========================================
+CÍRCULO DECORATIVO
+========================================= */
+
+.answer-btn::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:200px;
+  height:200px;
+
+  background:
+    rgba(255,255,255,.08);
+
+  border-radius:50%;
+
+  top:-70px;
+  right:-70px;
+}
+
+/* =========================================
+OVERLAY
+========================================= */
+
+.overlay{
+
+  position:fixed;
+
+  inset:0;
+
+  background:
+    rgba(0,0,0,.9);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  gap:20px;
+
+  z-index:999;
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:.3s;
+
+  text-align:center;
+
+  padding:20px;
+}
+
+.overlay.active{
+
+  opacity:1;
+
+  pointer-events:all;
+}
+
+.overlay h2{
+
+  font-size:
+    clamp(
+      2rem,
+      5vw,
+      4rem
+    );
+}
+
+.overlay p{
+
+  font-size:
+    clamp(
+      1rem,
+      2vw,
+      1.4rem
+    );
+
+  max-width:700px;
+
+  line-height:1.6;
+}
+
+/* =========================================
+BOTÃO REINICIAR
+========================================= */
+
+.restart-btn{
+
+  border:none;
+
+  border-radius:18px;
+
+  padding:18px 30px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #22c55e,
+      #16a34a
+    );
+
+  color:white;
+
+  font-size:1rem;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+  box-shadow:
+    0 10px 25px rgba(34,197,94,.35);
+}
+
+.restart-btn:hover{
+
+  transform:
+    translateY(-5px)
+    scale(1.02);
+}
+
+/* =========================================
+TABLET
+========================================= */
+
+@media(max-width:900px){
+
+  body{
+    overflow:auto;
+  }
+
+  .game-container{
+    padding:22px;
+  }
+
+  .answer-btn{
+
+    min-height:150px;
+
+    font-size:1rem;
+  }
+}
+
+/* =========================================
+CELULAR
+========================================= */
+
+@media(max-width:650px){
+
+  body{
+    padding:10px;
+  }
+
+  .game-container{
+
+    padding:18px;
+
+    border-radius:20px;
+  }
+
+  .header{
+
+    flex-direction:column;
+
+    align-items:stretch;
+  }
+
+  .info{
+
+    width:100%;
+
+    justify-content:center;
+  }
+
+  .info-card{
+
+    flex:1;
+
+    min-width:unset;
+  }
+
+  .answers{
+
+    grid-template-columns:1fr;
+
+    gap:12px;
+  }
+
+  .answer-btn{
+
+    min-height:110px;
+
+    font-size:.95rem;
+
+    border-radius:18px;
+  }
+
+  .question{
+
+    padding:20px;
+
+    border-radius:18px;
+  }
+
+  .role-buttons{
+
+    grid-template-columns:1fr;
+  }
+
+  .role-btn{
+
+    min-height:90px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <div class="logo">
+      ⚡ Speed Quiz
+    </div>
+
+    <div class="info">
+
+      <div class="info-card">
+        <span>Nível</span>
+        <strong id="levelText">1</strong>
+      </div>
+
+      <div class="info-card">
+        <span>Pontos</span>
+        <strong id="scoreText">0</strong>
+      </div>
+
+      <div class="info-card">
+        <span>Necessário</span>
+        <strong id="requiredText">200</strong>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer-container">
+    <div class="timer-bar" id="timerBar"></div>
+  </div>
+
+  <!-- START -->
+  <div class="start-screen" id="startScreen">
+
+    <h1>
+      Escolha seu cargo
+    </h1>
+
+    <div class="role-buttons">
+
+      <button class="role-btn">
+        👑 Líder
+      </button>
+
+      <button class="role-btn">
+        ⚔️ Membro 1
+      </button>
+
+      <button class="role-btn">
+        🛡️ Membro 2
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-screen" id="quizScreen">
+
+    <div class="question" id="questionText">
+      Pergunta aqui
+    </div>
+
+    <div class="answers">
+
+      <button
+        class="answer-btn"
+        id="answer1">
+      </button>
+
+      <button
+        class="answer-btn"
+        id="answer2">
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay">
+
+  <h2 id="overlayTitle"></h2>
+
+  <p id="overlayText"></p>
+
+  <button
+    class="restart-btn"
+    onclick="location.reload()">
+
+    Reiniciar
+
+  </button>
+
+</div>
+
+<script>
+    class SpeedQuiz {
+
+  constructor(){
+
+    /*
+    =========================================
+    ELEMENTOS
+    =========================================
+    */
+
+    this.startScreen =
+      document.getElementById("startScreen");
+
+    this.quizScreen =
+      document.getElementById("quizScreen");
+
+    this.questionText =
+      document.getElementById("questionText");
+
+    this.answer1 =
+      document.getElementById("answer1");
+
+    this.answer2 =
+      document.getElementById("answer2");
+
+    this.levelText =
+      document.getElementById("levelText");
+
+    this.scoreText =
+      document.getElementById("scoreText");
+
+    this.requiredText =
+      document.getElementById("requiredText");
+
+    this.timerBar =
+      document.getElementById("timerBar");
+
+    this.overlay =
+      document.getElementById("overlay");
+
+    this.overlayTitle =
+      document.getElementById("overlayTitle");
+
+    this.overlayText =
+      document.getElementById("overlayText");
+
+    /*
+    =========================================
+    CONFIGURAÇÕES
+    =========================================
+    */
+
+    this.levels = [
+
+      {
+        required:200,
+        time:10
+      },
+
+      {
+        required:400,
+        time:10
+      },
+
+      {
+        required:600,
+        time:8
+      },
+
+      {
+        required:900,
+        time:7
+      },
+
+      {
+        required:1200,
+        time:6
+      }
+
+    ];
+
+    /*
+    =========================================
+    ESTADOS
+    =========================================
+    */
+
+    this.currentLevel = 0;
+
+    this.currentQuestion = 0;
+
+    this.score = 0;
+
+    this.timer = null;
+
+    this.timeLeft = 0;
+
+    /*
+    cargo escolhido
+    */
+
+    this.selectedRole = "";
+
+    /*
+    =========================================
+    PERGUNTAS
+    =========================================
+    */
+
+    this.questions = [
+
+      [
+        {
+          question:"Qual planeta é conhecido como planeta vermelho?",
+          answers:["Marte","Netuno"],
+          correct:"Marte"
+        },
+
+        {
+          question:"2 + 2 é igual a?",
+          answers:["4","8"],
+          correct:"4"
+        },
+
+        {
+          question:"Qual animal late?",
+          answers:["Cachorro","Gato"],
+          correct:"Cachorro"
+        },
+
+        {
+          question:"O fogo é?",
+          answers:["Quente","Gelado"],
+          correct:"Quente"
+        }
+      ],
+
+      [
+        {
+          question:"Qual linguagem roda no navegador?",
+          answers:["JavaScript","Python"],
+          correct:"JavaScript"
+        },
+
+        {
+          question:"HTML significa?",
+          answers:[
+            "HyperText Markup Language",
+            "Home Tool Markup Language"
+          ],
+          correct:"HyperText Markup Language"
+        },
+
+        {
+          question:"CSS serve para?",
+          answers:[
+            "Estilizar",
+            "Banco de dados"
+          ],
+          correct:"Estilizar"
+        },
+
+        {
+          question:"Qual é o maior oceano?",
+          answers:[
+            "Pacífico",
+            "Atlântico"
+          ],
+          correct:"Pacífico"
+        }
+      ],
+
+      [
+        {
+          question:"Quem criou o JavaScript?",
+          answers:[
+            "Brendan Eich",
+            "Bill Gates"
+          ],
+          correct:"Brendan Eich"
+        },
+
+        {
+          question:"RAM significa?",
+          answers:[
+            "Random Access Memory",
+            "Read Access Machine"
+          ],
+          correct:"Random Access Memory"
+        },
+
+        {
+          question:"CPU é?",
+          answers:[
+            "Processador",
+            "Monitor"
+          ],
+          correct:"Processador"
+        },
+
+        {
+          question:"O que significa IA?",
+          answers:[
+            "Inteligência Artificial",
+            "Internet Automática"
+          ],
+          correct:"Inteligência Artificial"
+        }
+      ],
+
+      [
+        {
+          question:"Qual estrutura repete ações?",
+          answers:[
+            "Loop",
+            "Array"
+          ],
+          correct:"Loop"
+        },
+
+        {
+          question:"Qual empresa criou o Windows?",
+          answers:[
+            "Microsoft",
+            "Apple"
+          ],
+          correct:"Microsoft"
+        },
+
+        {
+          question:"JSON é usado para?",
+          answers:[
+            "Troca de dados",
+            "Editar vídeos"
+          ],
+          correct:"Troca de dados"
+        },
+
+        {
+          question:"Git serve para?",
+          answers:[
+            "Versionamento",
+            "Streaming"
+          ],
+          correct:"Versionamento"
+        }
+      ],
+
+      [
+        {
+          question:"Qual algoritmo organiza dados?",
+          answers:[
+            "Bubble Sort",
+            "Bluetooth"
+          ],
+          correct:"Bubble Sort"
+        },
+
+        {
+          question:"API significa?",
+          answers:[
+            "Application Programming Interface",
+            "Automatic Program Internet"
+          ],
+          correct:"Application Programming Interface"
+        },
+
+        {
+          question:"Banco SQL é?",
+          answers:[
+            "Relacional",
+            "Antivírus"
+          ],
+          correct:"Relacional"
+        },
+
+        {
+          question:"DOM representa?",
+          answers:[
+            "Estrutura da página",
+            "Sistema operacional"
+          ],
+          correct:"Estrutura da página"
+        }
+      ]
+
+    ];
+
+    /*
+    =========================================
+    INICIAR
+    =========================================
+    */
+
+    this.init();
+  }
+
+  /* =========================================
+  INIT
+  ========================================= */
+
+  init(){
+
+    document
+      .querySelectorAll(".role-btn")
+      .forEach((button)=>{
+
+        button.addEventListener(
+          "click",
+          ()=>{
+
+            this.selectedRole =
+              button.textContent.trim();
+
+            this.startGame();
+          }
+        );
+
+      });
+  }
+
+  /* =========================================
+  START GAME
+  ========================================= */
+
+  startGame(){
+
+    this.startScreen.style.display =
+      "none";
+
+    this.quizScreen.style.display =
+      "block";
+
+    this.loadQuestion();
+  }
+
+  /* =========================================
+  CARREGAR PERGUNTA
+  ========================================= */
+
+  loadQuestion(){
+
+    clearInterval(this.timer);
+
+    const levelQuestions =
+      this.questions[this.currentLevel];
+
+    const question =
+      levelQuestions[this.currentQuestion];
+
+    this.questionText.textContent =
+      question.question;
+
+    const shuffledAnswers =
+      [...question.answers]
+      .sort(()=>Math.random()-0.5);
+
+    this.answer1.textContent =
+      shuffledAnswers[0];
+
+    this.answer2.textContent =
+      shuffledAnswers[1];
+
+    this.answer1.onclick =
+      ()=>this.answer(
+        shuffledAnswers[0]
+      );
+
+    this.answer2.onclick =
+      ()=>this.answer(
+        shuffledAnswers[1]
+      );
+
+    this.updateUI();
+
+    this.startTimer();
+  }
+
+  /* =========================================
+  TIMER
+  ========================================= */
+
+  startTimer(){
+
+    this.timeLeft =
+      this.levels[this.currentLevel].time;
+
+    this.timerBar.style.width = "100%";
+
+    this.timer =
+      setInterval(()=>{
+
+        this.timeLeft--;
+
+        const percentage =
+          (
+            this.timeLeft /
+            this.levels[this.currentLevel].time
+          ) * 100;
+
+        this.timerBar.style.width =
+          `${percentage}%`;
+
+        if(this.timeLeft <= 0){
+
+          clearInterval(this.timer);
+
+          this.score -= 50;
+
+          this.nextQuestion();
+        }
+
+      },1000);
+  }
+
+  /* =========================================
+  RESPONDER
+  ========================================= */
+
+  answer(selected){
+
+    clearInterval(this.timer);
+
+    const question =
+      this.questions[
+        this.currentLevel
+      ][
+        this.currentQuestion
+      ];
+
+    if(selected === question.correct){
+
+      this.score += 100;
+
+    }else{
+
+      this.score -= 50;
+    }
+
+    this.nextQuestion();
+  }
+
+  /* =========================================
+  PRÓXIMA
+  ========================================= */
+
+  nextQuestion(){
+
+    this.currentQuestion++;
+
+    /*
+    terminou nível
+    */
+
+    if(this.currentQuestion >= 4){
+
+      this.checkLevel();
+
+      return;
+    }
+
+    this.loadQuestion();
+  }
+
+  /* =========================================
+  CHECK LEVEL
+  ========================================= */
+
+  checkLevel(){
+
+    const required =
+      this.levels[
+        this.currentLevel
+      ].required;
+
+    /*
+    passou
+    */
+
+    if(this.score >= required){
+
+      this.currentLevel++;
+
+      this.currentQuestion = 0;
+
+      /*
+      venceu o jogo
+      */
+
+      if(
+        this.currentLevel >=
+        this.levels.length
+      ){
+
+        this.showOverlay(
+          "🏆 Você venceu!",
+          `Pontuação final:
+          ${this.score}`
+        );
+
+        /*
+        FRASE FINAL
+        */
+
+        setTimeout(()=>{
+
+          let finalMessage = "";
+
+          /*
+          líder
+          */
+
+          if(
+            this.selectedRole.includes("Líder")
+          ){
+
+            finalMessage =
+              "Protocolos HTTPS:";
+
+          }
+
+          /*
+          membro 1
+          */
+
+          else if(
+            this.selectedRole.includes("Membro 1")
+          ){
+
+            finalMessage =
+              "GET, POST, PUT, OPTIONS";
+
+          }
+
+          /*
+          membro 2
+          */
+
+          else{
+
+            finalMessage =
+              "PATCH, DELETE, HEAD";
+
+          }
+
+          /*
+          NOVA TRANSIÇÃO
+          */
+
+          this.showOverlay(
+            "🔓 Código Liberado",
+            finalMessage
+          );
+
+        },3000);
+
+        return;
+      }
+
+      /*
+      próximo nível
+      */
+
+      this.showOverlay(
+        "🚀 Nível concluído!",
+        `Você avançou para o nível
+        ${this.currentLevel + 1}`
+      );
+
+      setTimeout(()=>{
+
+        this.hideOverlay();
+
+        this.loadQuestion();
+
+      },2500);
+
+      return;
+    }
+
+    /*
+    perdeu
+    */
+
+    this.showOverlay(
+      "💀 Você perdeu!",
+      `Você não possui a pontuação mínima necessária.
+      Necessário:
+      ${required} pontos`
+    );
+  }
+
+  /* =========================================
+  UI
+  ========================================= */
+
+  updateUI(){
+
+    this.levelText.textContent =
+      this.currentLevel + 1;
+
+    this.scoreText.textContent =
+      this.score;
+
+    this.requiredText.textContent =
+      this.levels[
+        this.currentLevel
+      ].required;
+  }
+
+  /* =========================================
+  OVERLAY
+  ========================================= */
+
+  showOverlay(title,text){
+
+    this.overlayTitle.innerHTML =
+      title;
+
+    this.overlayText.innerHTML =
+      text;
+
+    this.overlay.classList.add(
+      "active"
+    );
+  }
+
+  hideOverlay(){
+
+    this.overlay.classList.remove(
+      "active"
+    );
+  }
+}
+
+new SpeedQuiz();
+</script>
+
+</body>
+</html>
